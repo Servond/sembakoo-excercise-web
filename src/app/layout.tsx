@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import AuthSessionProvider from "@/providers/authSessionProvider";
+import NotistackProvider from "@/providers/notistackProvider";
+
+import AuthWatcher from "@/components/authWatcher";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -27,7 +32,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <AuthSessionProvider>
+          <NotistackProvider>
+            <AuthWatcher />
+            {children}
+          </NotistackProvider>
+        </AuthSessionProvider>
       </body>
     </html>
   );
